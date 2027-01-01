@@ -1,5 +1,7 @@
 name: build
 on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-24.04
@@ -15,3 +17,13 @@ jobs:
         with:
           name: flm-recorder-jar
           path: build/libs/
+      - name: put the jar on the "jar" branch
+        if: github.ref == 'refs/heads/main'
+        run: |
+          mkdir /tmp/jar && cp build/libs/*.jar /tmp/jar/
+          cd /tmp/jar
+          git init -q -b jar
+          git config user.name "github-actions"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add . && git commit -q -m "Built from $GITHUB_SHA"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" jar
