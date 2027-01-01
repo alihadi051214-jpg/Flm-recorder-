@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "flmrecorder",
+  "version": "${version}",
+  "name": "FLM Recorder",
+  "description": "First-person recording, camera re-rendering and interpolated video export.",
+  "license": "MIT",
+  "icon": "assets/flmrecorder/icon.png",
+  "environment": "client",
+  "entrypoints": { "client": ["dev.flm.recorder.client.FlmClient"] },
+  "mixins": ["flmrecorder.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
